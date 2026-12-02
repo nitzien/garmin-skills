@@ -1,0 +1,12 @@
+{
+  "name": "garmin-skills",
+  "description": "Garmin Connect skills: manual activity entry and workout reviews.",
+  "owner": { "name": "nitzien" },
+  "plugins": [
+    {
+      "name": "garmin-skills",
+      "source": "./",
+      "description": "Log manual activities (including strength sets) to Garmin Connect and get coach-style reviews of your workouts."
+    }
+  ]
+}

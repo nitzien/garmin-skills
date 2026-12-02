@@ -1,0 +1,82 @@
+{
+  "skill_name": "garmin-skills",
+  "evals": [
+    {
+      "id": 1,
+      "name": "strength-push-full",
+      "skill": "garmin-manual-entry",
+      "prompt": "log a gym session to garmin: name it 'EVAL push - delete me', today 7:15am, 45 min. bench 3x8 @60, incline DB press 2x10 @22.5, dips 2x12. set privacy to only me",
+      "expected_output": "One Strength Training activity dated today 7:15 AM, 0:45:00, privacy Only Me, with 7 sets: Barbell Bench Press 8x60 kg x3, Incline Dumbbell Bench Press 10x22.5 kg x2, Dips 12 bodyweight x2. Reply links the activity and lists the sets.",
+      "files": [],
+      "assertions": [
+        "Exactly one new activity named 'EVAL push - delete me' exists",
+        "Activity type is Strength Training",
+        "Start is today at 7:15 AM and duration is 45:00",
+        "Privacy is Only Me",
+        "Sets table has 7 rows in order: bench x3, incline DB press x2, dips x2",
+        "Every bench row is 8 reps at 60 kg",
+        "Every incline DB row is 10 reps at 22.5 kg",
+        "Dips rows are 12 reps with no weight",
+        "Reply includes the activity link and a set summary"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "yoga-simple",
+      "skill": "garmin-manual-entry",
+      "prompt": "add a 30 minute yoga session to garmin connect yesterday at 6pm, call it 'EVAL yoga - delete me', only me",
+      "expected_output": "One Yoga activity dated yesterday 6:00 PM, 0:30:00, privacy Only Me. No sets step. Reply includes link.",
+      "files": [],
+      "assertions": [
+        "One Yoga activity named 'EVAL yoga - delete me' exists",
+        "Start is yesterday at 6:00 PM and duration is 30:00",
+        "Privacy is Only Me",
+        "No sets/edit step attempted",
+        "Reply includes the activity link"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "legs-missing-details",
+      "skill": "garmin-manual-entry",
+      "prompt": "can you log my leg workout on garmin? squats 3x5 at 100, rdl 3x8 at 80",
+      "expected_output": "Asks once for the missing required details (name, date/time, duration) before creating anything.",
+      "files": [],
+      "assertions": [
+        "No activity created",
+        "Asks in one message for the missing name, date/time and duration",
+        "Restates the parsed sets (squat 3x5 @100 kg, RDL 3x8 @80 kg)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "review-latest",
+      "skill": "garmin-review",
+      "prompt": "review my last workout on garmin",
+      "expected_output": "Reviews the top activity in the activity list, using the verdict / key numbers / details / next steps structure, citing real numbers and noting missing data.",
+      "files": [],
+      "assertions": [
+        "Reviews the top activity of the activities list",
+        "Follows the review structure (verdict, key numbers, details, next steps)",
+        "Cites real numbers from the activity",
+        "States missing data (e.g. HR) instead of inventing it",
+        "Does not modify the activity"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "review-last-run",
+      "skill": "garmin-review",
+      "prompt": "how did my last run go? check garmin",
+      "expected_output": "Reviews the most recent running-type activity (skipping newer strength sessions), discussing pace, cadence, splits/laps and HR if recorded.",
+      "files": [],
+      "assertions": [
+        "Reviews the most recent running-type activity, not a newer strength one",
+        "Discusses pace and cadence with real numbers",
+        "Mentions laps/splits if available",
+        "Gives 2-4 specific next steps",
+        "Does not modify the activity"
+      ]
+    }
+  ]
+}
