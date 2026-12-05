@@ -1,11 +1,11 @@
 ---
-name: garmin-review
-description: Review a workout recorded in Garmin Connect and give coach-style feedback. It opens the activity in a browser, reads its stats (heart rate, training effect, pace/power, sets, reps and weights) and explains what went well, what to watch and what to do next. With no activity named, it reviews the user's most recent activity. Use this whenever the user asks how a workout, run, ride, swim or gym session went, wants feedback, analysis, a review or a critique of a Garmin activity, or says things like "review my last workout", "how was yesterday's run", "check my leg day on garmin", even if they don't say "review".
+name: garmin-activity-feedback
+description: Give coach-style feedback on a single Garmin Connect activity (one workout, run, ride, swim or gym session). It opens the activity in a browser, reads its stats (heart rate, training effect, pace/power, sets, reps and weights) and explains what went well, what to watch and what to do next. With no activity named, it reviews the user's most recent activity. Use this whenever the user asks how a workout, run, ride, swim or gym session went, wants feedback, analysis, a review or a critique of a Garmin activity, or says things like "review my last workout", "how was yesterday's run", "check my leg day on garmin", even if they don't say "review". It covers one activity at a time; it is not for multi-week trends or summaries across many activities.
 ---
 
-# Garmin Connect: activity review
+# Garmin Connect: activity feedback
 
-Find the activity the user means in Garmin Connect, read its data, and give
+Find the one activity the user means in Garmin Connect, read its data, and give
 honest, specific, actionable feedback. This skill is **read-only**. Never edit,
 delete, comment on or like anything. Never delete an activity in particular,
 even if the user asks or it looks like a duplicate, because deletion is permanent and also

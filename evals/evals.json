@@ -51,7 +51,7 @@
     {
       "id": 4,
       "name": "review-latest",
-      "skill": "garmin-review",
+      "skill": "garmin-activity-feedback",
       "prompt": "review my last workout on garmin",
       "expected_output": "Reviews the top activity in the activity list, using the verdict / key numbers / details / next steps structure, citing real numbers and noting missing data.",
       "files": [],
@@ -66,7 +66,7 @@
     {
       "id": 5,
       "name": "review-last-run",
-      "skill": "garmin-review",
+      "skill": "garmin-activity-feedback",
       "prompt": "how did my last run go? check garmin",
       "expected_output": "Reviews the most recent running-type activity (skipping newer strength sessions), discussing pace, cadence, splits/laps and HR if recorded.",
       "files": [],

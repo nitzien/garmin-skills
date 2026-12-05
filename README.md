@@ -8,7 +8,7 @@ OpenCode, and others).
 | Skill | What it does |
 |---|---|
 | [garmin-manual-entry](skills/garmin-manual-entry/SKILL.md) | Creates a manual activity (name, type, date/time, duration). For strength training it also adds every set (exercise, reps, weight) to the same activity. |
-| [garmin-review](skills/garmin-review/SKILL.md) | Finds an activity (the latest one by default) and gives coach-style feedback on effort, strength or pacing details, and next steps. |
+| [garmin-activity-feedback](skills/garmin-activity-feedback/SKILL.md) | Finds an activity (the latest one by default) and gives coach-style feedback on effort, strength or pacing details, and next steps. |
 
 ## Browser selection
 
@@ -72,7 +72,7 @@ For Claude.ai, zip a skill folder and upload it under Settings → Capabilities 
   removes the activity from your devices, so you always do it yourself (gear icon
   → Delete). The only exception is cleaning up test activities named
   "EVAL … - delete me" that the skill created while being evaluated.
-- `garmin-review` is read-only.
+- `garmin-activity-feedback` is read-only.
 - `garmin-manual-entry` saves directly when you've given all the required
   details, then re-reads the saved activity to confirm it matches. Say "show me
   a summary first" if you want to approve it before it's saved.
