@@ -9,10 +9,11 @@ OpenCode, and others).
 |---|---|
 | [garmin-manual-entry](skills/garmin-manual-entry/SKILL.md) | Creates a manual activity (name, type, date/time, duration). For strength training it also adds every set (exercise, reps, weight) to the same activity. |
 | [garmin-activity-feedback](skills/garmin-activity-feedback/SKILL.md) | Finds an activity (the latest one by default) and gives coach-style feedback on effort, strength or pacing details, and next steps. |
+| [garmin-weekly-activities-feedback](skills/garmin-weekly-activities-feedback/SKILL.md) | Reviews the last 7 days or last week (Mon–Sun): daily steps, strength, cardio and other activities, each with a date-wise table, what went well, what to improve, and congratulations on any personal records. |
 
 ## Browser selection
 
-Both skills follow [references/browser.md](skills/garmin-manual-entry/references/browser.md):
+All skills follow [references/browser.md](skills/garmin-manual-entry/references/browser.md):
 
 1. The user's real Chrome via Claude in Chrome, or a Chrome MCP in OpenCode (it's already signed in to Garmin)
 2. Otherwise the host's built-in browser (Claude desktop browser pane, Antigravity browser)
@@ -23,7 +24,7 @@ The skills never type your password.
 
 ## Install
 
-The repo is a single plugin, `garmin-skills`, containing both skills. Each agent
+The repo is a single plugin, `garmin-skills`, containing all three skills. Each agent
 reads its own manifest (`.claude-plugin/`, `.agents/plugins/` + `plugin.json`,
 `.antigravity-plugin/`), and they all point at the same `skills/` folder.
 
@@ -72,7 +73,7 @@ For Claude.ai, zip a skill folder and upload it under Settings → Capabilities 
   removes the activity from your devices, so you always do it yourself (gear icon
   → Delete). The only exception is cleaning up test activities named
   "EVAL … - delete me" that the skill created while being evaluated.
-- `garmin-activity-feedback` is read-only.
+- `garmin-activity-feedback` and `garmin-weekly-activities-feedback` are read-only. They never accept or discard personal records.
 - `garmin-manual-entry` saves directly when you've given all the required
   details, then re-reads the saved activity to confirm it matches. Say "show me
   a summary first" if you want to approve it before it's saved.

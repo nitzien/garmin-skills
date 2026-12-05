@@ -77,6 +77,36 @@
         "Gives 2-4 specific next steps",
         "Does not modify the activity"
       ]
+    },
+    {
+      "id": 6,
+      "name": "weekly-last-7-days",
+      "skill": "garmin-weekly-activities-feedback",
+      "prompt": "give me feedback on my last 7 days on garmin",
+      "expected_output": "Period is today and the 6 days before it. Report has Steps and Strength sections (Cardio/Others only if such activities exist), each with a date-wise table and specific went-well / to-improve bullets; PRs in the period are congratulated.",
+      "files": [],
+      "assertions": [
+        "Period covers exactly 7 days ending today, stated with real dates",
+        "Steps table has one row per day with steps, goal and % of goal matching Garmin",
+        "Every activity in the period appears in exactly one section table",
+        "Cardio and Others sections appear only when such activities exist",
+        "Each section has what went well and what could be improved, citing numbers from this week",
+        "Any PR dated in the period is congratulated by name and value",
+        "Nothing in Garmin is modified"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "weekly-last-week-mon-sun",
+      "skill": "garmin-weekly-activities-feedback",
+      "prompt": "how did last week go? check my garmin",
+      "expected_output": "Period is the most recent completed Monday-Sunday week; same report structure.",
+      "files": [],
+      "assertions": [
+        "Period is the most recent completed Monday to Sunday",
+        "Steps view used ends on that Sunday",
+        "No activity from outside the period is included"
+      ]
     }
   ]
 }

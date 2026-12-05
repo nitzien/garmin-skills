@@ -55,7 +55,7 @@ Mention the browser only when you have to ask the user something about it (sign-
   menu, so skip past it to the real content, which starts after "BY <user> ON …".
 - **Avoid native `alert`/`confirm` dialogs.** Garmin uses in-page modals, which
   are fine to click.
-- **Never delete activities.** Both skills only read or create. Deletion is
+- **Never delete activities.** These skills only read or create. Deletion is
   permanent and also wipes the activity from the user's devices. Point the user
   to the gear icon → Delete instead. The one exception is cleaning up test
   activities made while evaluating these skills (see garmin-manual-entry).
@@ -73,3 +73,24 @@ Mention the browser only when you have to ask the user something about it (sign-
 | New manual activity | https://connect.garmin.com/app/activity/manual |
 | One activity | https://connect.garmin.com/app/activity/<id> |
 | Edit a manual activity (sets, etc.) | https://connect.garmin.com/app/activity/manual/<id>/edit |
+| Daily steps, 7 days ending on a date | https://connect.garmin.com/app/steps/<YYYY-MM-DD>/1 |
+| Personal records (Steps, Running, Cycling, Pool Swimming, Strength tabs) | https://connect.garmin.com/app/personal-records |
+
+## 4. Optional JavaScript helpers (read-only)
+
+If your browser tool can run JavaScript in the page (e.g. `javascript_tool`,
+`evaluate_script`), these one-liners save many page reads. They only read the
+page. Without JavaScript, use page text and `find` instead.
+
+**Activity names and ids on the activity list** (`/app/activities`):
+
+```js
+[...document.querySelectorAll('a[href*="/activity/"]')].map(a => a.innerText.trim() + ' | ' + a.getAttribute('href')).filter(s => /\/activity\/\d+/.test(s)).join('\n')
+```
+
+**Header and Sets table of one strength activity** (`/app/activity/<id>`), without
+the activity-type menu:
+
+```js
+(() => { const t = document.body.innerText; const h = t.indexOf(' ON '); const i = t.indexOf('Set\tExercise Name'); const j = t.indexOf('Photos', i); return t.slice(h - 20, h + 120) + '\n---\n' + (i < 0 ? 'no sets table' : t.slice(i, j)).replace(/\n\s*\n/g, '\n').replace(/[ \t]+/g, ' '); })()
+```
