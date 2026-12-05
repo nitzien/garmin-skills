@@ -157,15 +157,52 @@ table every few rows, so a mistake doesn't spread.
 2. If anything is wrong or missing, such as a weight showing `--`, open the edit
    view, fix it (remember Tab before Save), and verify again. Don't report
    success until the saved page matches.
-3. Reply with:
-   - a link: `https://connect.garmin.com/app/activity/<id>`
-   - a compact summary: name, type, date/time, duration, and for strength a table
-     of sets (exercise, reps, weight) plus total sets / reps / volume as Garmin
-     shows them
-   - any substitutions (exercise picked as nearest match, lbs converted to kg)
-   - any "New Personal Record" banner Garmin showed. The user can accept or
-     decline it on the activity page.
-4. Close the tab you opened.
+3. Close the tab you opened.
+4. Send the reply in the format below (section 5).
+
+## 5. Reply format
+
+Keep the reply short. Say the activity was created, then give the overview, and
+for strength the exercise table. Leave out progress narration, the browser used,
+step-by-step notes, totals and volume, PR banners, and offers of further help.
+Use the values **as saved in Garmin** (from the verify step), not the user's
+wording.
+
+```
+Activity created.
+
+**Activity Overview**
+
+* Name: <name>
+* Activity Type: <Garmin activity type>
+* Date: <Mon D, YYYY>[ (Today) | (Yesterday)]
+* Time: <hh:mm AM/PM>
+* Duration: <e.g. 40 minutes | 1 hour 5 minutes | 32 minutes 30 seconds>
+* Activity Link: https://connect.garmin.com/app/activity/<id>
+```
+
+For **Strength Training**, add this table after the overview, with one row per
+exercise in the order performed:
+
+```
+| Exercise | Garmin Match Exercise | Sets | Reps / Set | Weight |
+|---|---|---|---|---|
+| bench | Barbell Bench Press | 3 | 8 | 60 kg |
+| goblet squat | Goblet Squat | 3 | 12 / 10 / 8 | 16 / 20 / 24 kg |
+| dips | Body-weight Dip | 2 | 12 | Bodyweight |
+```
+
+- **Exercise**: the user's own name for it, as they wrote it.
+- **Garmin Match Exercise**: the exercise chosen in Garmin. This column is how
+  the user sees any substitution, so don't explain it anywhere else.
+- **Reps / Set** and **Weight**: one value if every set is the same. Otherwise
+  list the values per set, separated by " / ".
+- If the user gave pounds, show the saved kg with the original in brackets,
+  e.g. `27.5 kg (60 lb)`.
+
+Add one line under the overview only if something still doesn't match the
+request after you tried to fix it (e.g. "Set 3 weight could not be saved."). The
+user needs to know. Otherwise add nothing.
 
 ## Activity types available in the manual form
 
@@ -192,4 +229,5 @@ User: "log today's gym session to garmin, called Push A, 6:30pm, 50 min. bench 3
 → Name "Push A", Strength Training, today 6:30 PM, 0:50:00. Then 8 sets: Barbell
 Bench Press 8×60 kg ×3, Overhead Press (barbell) 10×30 kg ×3, Body-weight Dip 12 ×
 bodyweight ×2. The user corrected themselves mid-message, so use the last value they gave.
-Save, verify, and reply with the link and set table.
+Save, verify, and reply in the section 5 format, with three table rows (bench,
+OHP, dips).

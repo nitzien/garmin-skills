@@ -33,7 +33,7 @@ exact name.
 3. **No browser at all:** tell the user these skills need a browser tool and
    name the options above. Don't guess Garmin data.
 
-Tell the user in one short line which browser you're using.
+Mention the browser only when you have to ask the user something about it (sign-in, connecting the extension). Otherwise keep it out of the reply.
 
 ## 2. Working habits that matter on Garmin Connect
 
