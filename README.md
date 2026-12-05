@@ -9,7 +9,40 @@ OpenCode, and others).
 |---|---|
 | [garmin-manual-entry](skills/garmin-manual-entry/SKILL.md) | Creates a manual activity (name, type, date/time, duration). For strength training it also adds every set (exercise, reps, weight) to the same activity. |
 | [garmin-activity-feedback](skills/garmin-activity-feedback/SKILL.md) | Finds an activity (the latest one by default) and gives coach-style feedback on effort, strength or pacing details, and next steps. |
-| [garmin-weekly-activities-feedback](skills/garmin-weekly-activities-feedback/SKILL.md) | Reviews the last 7 days or last week (Mon–Sun): daily steps, strength, cardio and other activities, each with a date-wise table, what went well, what to improve, and congratulations on any personal records. |
+| [garmin-weekly-activities-feedback](skills/garmin-weekly-activities-feedback/SKILL.md) | Reviews the last 7 days or last week (Mon–Sun): strength, cardio, other activities and daily steps, each with a date-wise table, what went well, what to improve, and congratulations on any personal records. |
+
+## Example prompts
+
+Just ask in plain words. The agent picks the right skill.
+
+**garmin-manual-entry** (strength training):
+
+```text
+Log today's gym session to Garmin: name "Push A", 6:30 PM, 50 min.
+Bench press 3x8 @ 60 kg, incline dumbbell press 3x10 @ 22.5 kg,
+dumbbell shoulder press 10 kg x 12, 10, 8, dips 2x12.
+```
+
+Name, type, date/time and duration are required. For strength training, give each
+exercise with its sets, reps and weight (`3x8 @ 60` or `60x10, 70x8, 80x6`).
+Weights default to kg. Leave the weight out for bodyweight exercises.
+
+**garmin-activity-feedback**:
+
+```text
+Review my last run on Garmin.
+```
+
+Name the activity, its type or its date (e.g. "yesterday's leg day") to pick a
+specific one. With nothing named, it reviews your most recent activity.
+
+**garmin-weekly-activities-feedback**:
+
+```text
+Give me feedback on my last 7 days on Garmin.
+```
+
+Or "How did last week go on Garmin?" for the previous Monday–Sunday.
 
 ## Browser selection
 

@@ -1,6 +1,6 @@
 ---
 name: garmin-weekly-activities-feedback
-description: Weekly training review from Garmin Connect. It reads every activity and the daily step counts for the last 7 days (including today) or for last week (Monday to Sunday), then gives sectioned, honest feedback on Steps, Strength training, Cardio and Other activities. Each section has a date-wise table, what went well, and what to improve, and the review congratulates any personal records. Use this whenever the user asks how their week went, wants a weekly summary, review, recap or report of their training, workouts, steps or activities on Garmin, or says things like "review my last 7 days", "how was last week on garmin", "weekly feedback", even if they don't say "weekly". For feedback on one single activity use garmin-activity-feedback instead.
+description: Weekly training review from Garmin Connect. It reads every activity and the daily step counts for the last 7 days (including today) or for last week (Monday to Sunday), then gives sectioned, honest feedback on Strength training, Cardio, Other activities and Steps. Each section has a date-wise table, what went well, and what to improve, and the review congratulates any personal records. Use this whenever the user asks how their week went, wants a weekly summary, review, recap or report of their training, workouts, steps or activities on Garmin, or says things like "review my last 7 days", "how was last week on garmin", "weekly feedback", even if they don't say "weekly". For feedback on one single activity use garmin-activity-feedback instead.
 ---
 
 # Garmin Connect: weekly activities feedback
@@ -90,11 +90,19 @@ State the period at the top of the report with real dates (e.g. "Sat 29 Nov – 
 
 ## 3. Write the report
 
-Use the four sections below, in this order. **Steps** and **Strength training**
-always appear: if there was no strength training, keep the section and say so,
+The report is the whole reply. Collect the data silently: don't narrate browser
+steps or progress ("Reading steps first…", "Got all six sessions…", "Opening the
+PR page…"), and don't mention which browser you used. Speak before the report
+only if you need the user to act, such as signing in to Garmin.
+
+Use the four sections below, in this order: **Strength training**, **Cardio
+training**, **Others**, then **Steps** last. **Strength training** and **Steps**
+always appear. If there was no strength training, keep the section and say so,
 because that's feedback in itself. **Cardio training** appears only if there were
 cardio activities. **Others** appears only if there were other activities. Each
-activity goes in exactly one section.
+activity goes in exactly one section. Notes on recovery and load across the week
+go as bullets in the section they affect most, or as one short **Recovery**
+paragraph before Steps.
 
 ```
 # Weekly feedback: <Ddd D Mon> – <Ddd D Mon YYYY> (<last 7 days | last week>)
@@ -102,32 +110,36 @@ activity goes in exactly one section.
 <1–2 sentence verdict for the whole week, with the numbers that matter most:
 e.g. "6 activities, 4h 10m: 3 strength, 3 runs; steps goal hit 6/7 days.">
 
-## Steps
-| Date | Steps | Goal | % of goal |
-|---|---|---|---|
-| Mon 30 Nov | 8,533 | 8,569 | 100% ✓ |
-...
-**Total** 84,949 · **Avg** 12,136/day (your own average over the period) · **Distance** 67.7 km
+## Strength training
+| Date | Activity | Duration | Sets | Main exercises (top set) | Volume |
+|---|---|---|---|---|---|
+| Mon 30 Nov | push 1 | 35:00 | 18 | DB Bench Press 12.5 kg×10, ... | 2,340 kg |
 
 **What went well**
 - ...
 **What could be improved**
 - ...
 
-## Strength training
-| Date | Activity | Duration | Sets | Main exercises (top set) | Volume |
-|---|---|---|---|---|---|
-| Mon 30 Nov | push 1 | 35:00 | 18 | DB Bench Press 12.5 kg×10, ... | 2,340 kg |
-
-**What went well** / **What could be improved** (same format)
-
 ## Cardio training
 | Date | Activity | Type | Distance | Duration | Avg pace/speed | Avg HR |
 |---|---|---|---|---|---|---|
 
+**What went well** / **What could be improved** (same format)
+
 ## Others
 | Date | Activity | Type | Duration | Key detail |
 |---|---|---|---|---|
+
+**What went well** / **What could be improved** (same format)
+
+## Steps
+| Date | Steps | Goal | % of goal |
+|---|---|---|---|
+| Mon 30 Nov | 8,533 | 8,569 | 99.6% ✗ |
+...
+**Total** 84,949 · **Avg** 12,136/day (your own average over the period) · **Distance** 67.7 km
+
+**What went well** / **What could be improved** (same format)
 ```
 
 Use `--` in a table cell when Garmin didn't record a value, such as HR on manual
