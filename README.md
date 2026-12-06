@@ -91,7 +91,54 @@ app) and install **garmin-skills**. Run `codex plugin marketplace upgrade garmin
 
 Copy each folder in `skills/` into your agent's skills directory, e.g.
 `~/.claude/skills/`, `~/.config/opencode/skill/` or `~/.gemini/antigravity/skills/`.
-For Claude.ai, zip a skill folder and upload it under Settings → Capabilities → Skills.
+
+### Claude.ai
+
+Install the whole plugin (all three skills at once) from **Customize → Plugins**
+(https://claude.ai/customize/plugins), in one of two ways:
+
+- **From GitHub (recommended, easy to update):** **Add → Add marketplace**, enter
+  `nitzien/garmin-skills`, then install **garmin-skills** from it.
+- **From a ZIP:** download **claude-ai-skills.zip** from the
+  [latest release](https://github.com/nitzien/garmin-skills/releases/latest).
+  Then in Claude.ai choose **Add → Upload plugin** and select it, without
+  unzipping it.
+
+Installed plugins are saved to your account, so they're also available in
+Cowork and in Claude Code. Skills need code execution, so if they don't show up,
+check **Settings → Capabilities → Code execution and file creation** ("Create
+and edit files" in the newer layout). On Team/Enterprise plans, an owner controls
+this in **Organization settings → Plugins & skills**.
+
+The skills drive Garmin Connect in a browser. On Claude.ai, that means the Claude
+in Chrome extension must be connected.
+
+### Gemini (gemini.google.com)
+
+Gemini takes one skill per upload, with `SKILL.md` at the root of the ZIP. The
+release has a ready-made ZIP for each skill.
+
+1. Download the `gemini-garmin-*.zip` files you want from the
+   [latest release](https://github.com/nitzien/garmin-skills/releases/latest).
+2. On gemini.google.com, open **Customize → Skills** (under **More** if
+   Customize isn't in the sidebar).
+3. Click **Create → Upload**, select one ZIP, click **Upload**, then **Create**.
+   Repeat for each skill.
+
+To update a skill later, use **More → Replace skill** with the newer ZIP.
+
+> **Experimental:** these skills need an agent that can drive a browser signed
+> in to Garmin Connect. Whether Gemini can do that depends on its browser and
+> agent features in your account. This hasn't been tested yet.
+
+### Building the ZIPs yourself
+
+Every pushed version tag (`v*`) builds the ZIPs and publishes a GitHub release
+through `.github/workflows/release.yml`. To build them locally:
+
+```sh
+python scripts/build_release.py   # writes dist/*.zip
+```
 
 ## Notes from mapping the live site (Dec 2026)
 
