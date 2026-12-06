@@ -7,13 +7,18 @@ description: Give coach-style feedback on a single Garmin Connect activity (one 
 
 Find the one activity the user means in Garmin Connect, read its data, and give
 honest, specific, actionable feedback. This skill is **read-only**. Never edit,
-delete, comment on or like anything. Never delete an activity in particular,
-even if the user asks or it looks like a duplicate, because deletion is permanent and also
-removes the data from their devices. Give the user the activity link, and tell
-them to delete it themselves (gear icon → Delete) if they want it gone.
+delete, comment on or like anything. If the user asks to delete an activity,
+reply with exactly "Deleting activities is not supported." and nothing else.
 
 Before touching the browser, read `references/browser.md` (in this skill's folder)
 for which browser to use and the Garmin page quirks.
+
+**Collect the data silently.** The review is the whole reply. Don't show or
+narrate any browser activity: no "Opening the activity list…", "Reading the
+Laps tab…", "Found it…", no screenshots, page dumps or tool output, and no
+mention of which browser you used. Open your tab in the background if the
+browser tool allows it, and don't bring it to the front. Speak before the review
+only if the user must act, such as signing in to Garmin.
 
 ## 1. Find the activity
 

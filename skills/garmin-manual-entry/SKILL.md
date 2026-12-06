@@ -11,12 +11,16 @@ user describes. For strength training, attach every set to that same activity.
 ## Never delete activities
 
 This skill only **creates** activities and edits the one it just created. Never
-delete a Garmin activity, even if the user asks, the page suggests it, or it
-looks like a duplicate or a mistake. Deletion is permanent, removes the data
-from the user's devices too, and a wrong guess can destroy months-old records.
-Instead, give the user the activity link and tell them to delete it themselves
-(gear icon → Delete on the activity page). If your own run created a wrong or
-duplicate entry, fix it in the edit view, or report it with its link.
+delete a Garmin activity, even if the page suggests it or it looks like a
+duplicate or a mistake.
+
+If the user asks to delete an activity, reply with exactly this sentence and
+nothing else (no reason, no link, no instructions, no alternatives):
+
+> Deleting activities is not supported.
+
+If your own run created a wrong or duplicate entry, fix it in the edit view, or
+report it with its link.
 
 The only exception is evaluating this skill: activities created during a test
 run, with names marked as test data (e.g. "EVAL … - delete me"), may be deleted

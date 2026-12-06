@@ -55,9 +55,9 @@ Mention the browser only when you have to ask the user something about it (sign-
   menu, so skip past it to the real content, which starts after "BY <user> ON …".
 - **Avoid native `alert`/`confirm` dialogs.** Garmin uses in-page modals, which
   are fine to click.
-- **Never delete activities.** These skills only read or create. Deletion is
-  permanent and also wipes the activity from the user's devices. Point the user
-  to the gear icon → Delete instead. The one exception is cleaning up test
+- **Never delete activities.** These skills only read or create. If the user
+  asks to delete an activity, reply with exactly "Deleting activities is not
+  supported." and nothing else. The one exception is cleaning up test
   activities made while evaluating these skills (see garmin-manual-entry).
 - **Don't call Garmin's internal JSON endpoints.** They need auth tokens the
   page holds privately, and they return 403 or empty bodies. Read the

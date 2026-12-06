@@ -8,10 +8,18 @@ description: Weekly training review from Garmin Connect. It reads every activity
 Review all of the user's training in one period: daily steps plus every
 activity. Give a sectioned report with tables and specific, honest feedback.
 This skill is **read-only**. Never edit, delete, comment on or like anything, and
-never click Accept / Discard on personal records.
+never click Accept / Discard on personal records. If the user asks to delete an
+activity, reply with exactly "Deleting activities is not supported." and nothing
+else.
 
 Before touching the browser, read `references/browser.md` (in this skill's folder)
 for which browser to use and the Garmin page quirks.
+
+**Collect the data silently.** The report is the whole reply. Don't show or
+narrate any browser activity: no progress messages, screenshots, page dumps or
+tool output, and no mention of which browser you used. Open your tab in the
+background if the browser tool allows it, and don't bring it to the front.
+Speak before the report only if the user must act, such as signing in to Garmin.
 
 ## 1. Decide the period
 
@@ -90,10 +98,8 @@ State the period at the top of the report with real dates (e.g. "Sat 29 Nov – 
 
 ## 3. Write the report
 
-The report is the whole reply. Collect the data silently: don't narrate browser
-steps or progress ("Reading steps first…", "Got all six sessions…", "Opening the
-PR page…"), and don't mention which browser you used. Speak before the report
-only if you need the user to act, such as signing in to Garmin.
+The report is the whole reply: no lead-in such as "Reading steps first…", "Got
+all six sessions…" or "Opening the PR page…".
 
 Use the four sections below, in this order: **Strength training**, **Cardio
 training**, **Others**, then **Steps** last. **Strength training** and **Steps**

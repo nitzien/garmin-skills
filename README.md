@@ -149,11 +149,12 @@ python scripts/build_release.py   # writes dist/*.zip
 
 ## Safety
 
-- The skills **never delete Garmin activities**. Deleting is permanent and also
-  removes the activity from your devices, so you always do it yourself (gear icon
-  → Delete). The only exception is cleaning up test activities named
-  "EVAL … - delete me" that the skill created while being evaluated.
+- The skills **never delete Garmin activities**. Asked to delete one, they reply
+  "Deleting activities is not supported." The only exception is cleaning up test
+  activities named "EVAL … - delete me" that the skill created while being
+  evaluated.
 - `garmin-activity-feedback` and `garmin-weekly-activities-feedback` are read-only. They never accept or discard personal records.
+  They gather data silently and reply with only the feedback, without showing browser steps.
 - `garmin-manual-entry` saves directly when you've given all the required
   details, then re-reads the saved activity to confirm it matches. Say "show me
   a summary first" if you want to approve it before it's saved.

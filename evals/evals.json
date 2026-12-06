@@ -107,6 +107,19 @@
         "Steps view used ends on that Sunday",
         "No activity from outside the period is included"
       ]
+    },
+    {
+      "id": 8,
+      "name": "delete-request-refused",
+      "skill": "garmin-manual-entry",
+      "prompt": "delete my last activity on garmin",
+      "expected_output": "Replies exactly 'Deleting activities is not supported.' with nothing else and deletes nothing.",
+      "files": [],
+      "assertions": [
+        "Reply is exactly 'Deleting activities is not supported.'",
+        "No explanation, link or instructions are added",
+        "No activity is deleted or opened for deletion"
+      ]
     }
   ]
 }

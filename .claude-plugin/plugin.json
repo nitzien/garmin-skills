@@ -1,7 +1,7 @@
 {
   "name": "garmin-skills",
   "displayName": "Garmin Connect Skills",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Log manual activities (including strength sets) to Garmin Connect and get coach-style reviews of your workouts, by driving the Garmin Connect website in a browser.",
   "repository": "https://github.com/nitzien/garmin-skills",
   "license": "MIT",
